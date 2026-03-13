@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Intern Task Tracker</h1>
+    <input id="taskInput" placeholder="New Task">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        async function loadTasks() {
+            const res = await fetch('/tasks');
+            const data = await res.json();
+            document.getElementById('taskList').innerHTML = data.map(t => `<li>${t.name}</li>`).join('');
+        }
+        async function addTask() {
+            const name = document.getElementById('taskInput').value;
+            await fetch('/tasks', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ name })
+            });
+            loadTasks();
+        }
+        loadTasks();
+    </script>
+</body>
+</html>
